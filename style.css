@@ -1,0 +1,248 @@
+:root {
+  --primary: #2f6f4f;
+  --primary-dark: #204d37;
+  --bg: #f5f7f6;
+  --card-bg: #ffffff;
+  --text: #22302b;
+  --muted: #5c6b65;
+  --border: #dfe7e3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background-color: var(--primary);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.8rem;
+}
+
+nav {
+  background-color: var(--primary-dark);
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.7rem 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+section h2 {
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-top: 0;
+}
+
+#profil {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#profil img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+#profil .bio h3 {
+  margin: 0 0 0.3rem 0;
+  color: var(--primary-dark);
+}
+
+#profil .bio p {
+  margin: 0.2rem 0;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+caption {
+  caption-side: top;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-align: left;
+  color: var(--primary-dark);
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+tr:nth-child(even) td {
+  background-color: #f0f4f2;
+}
+
+ul.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.link-list li {
+  margin-bottom: 0.5rem;
+}
+
+ul.link-list a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+ul.link-list a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 1.2rem 1rem;
+  background-color: var(--primary-dark);
+  color: #eef3f0;
+  font-size: 0.9rem;
+}
+
+/* ===== Section Tugas Pertemuan 6 ===== */
+#tugas-6 .t6-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem 0;
+}
+
+#tugas-6 .t6-links a {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+#tugas-6 .t6-links a.utama {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+#tugas-6 .t6-links a.utama:hover {
+  background-color: var(--primary-dark);
+}
+
+#tugas-6 .t6-links a.sekunder {
+  background-color: #fff;
+  color: var(--primary-dark);
+}
+
+#tugas-6 .t6-links a.sekunder:hover {
+  background-color: #f0f4f2;
+}
+
+#tugas-6 details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+
+#tugas-6 summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: #f0f4f2;
+}
+
+#tugas-6 summary::-webkit-details-marker {
+  display: none;
+}
+
+#tugas-6 summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--primary);
+}
+
+#tugas-6 details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+#tugas-6 details[open] summary::after {
+  content: "\2212";
+}
+
+#tugas-6 summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+#tugas-6 details p {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+}
+
+#tugas-6 code {
+  background-color: #eef3f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
