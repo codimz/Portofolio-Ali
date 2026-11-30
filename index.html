@@ -28,6 +28,7 @@
     <a href="#kontak">Kontak</a>
     <a href="#tugas-6">Tugas 6</a>
     <a href="#tugas-7">Tugas 7</a>
+    <a href="#tugas-8">Tugas 8</a>
   </nav>
 
   <main>
@@ -181,6 +182,40 @@
       <details>
         <summary>Reusable Component &amp; Deploy</summary>
         <p><code>CategoryBadge</code> dan <code>EmptyState</code> dipakai di lebih dari satu tempat. Hasil <code>npm run build</code> berupa folder <code>dist/</code> lalu disalin ke <code>tugas-react/</code> di repo portofolio. Karena <code>vite.config.ts</code> memakai <code>base: './'</code>, aset tetap berjalan di alamat <code>/tugas-react/</code>.</p>
+      </details>
+    </section>
+
+    <section id="tugas-8">
+      <h2>Tugas Pertemuan 8: Routing, State Management, Data Fetching, dan Arsitektur Aplikasi</h2>
+
+      <p class="t6-links">
+        <a class="utama" href="tugas-aula/">Buka aplikasi Peminjaman Aula FST</a>
+        <a class="sekunder" href="https://github.com/codimz/tugas-aula" target="_blank" rel="noopener noreferrer">Repository GitHub</a>
+      </p>
+
+      <details open>
+        <summary>Routing</summary>
+        <p>Router utama di <code>src/router.tsx</code> memakai <code>createBrowserRouter</code> dan memasang <code>src/layouts/RootLayout.tsx</code> sebagai nested route dengan <code>Outlet</code>. Rute dinamis <code>peminjaman/:id</code> dan <code>aula/:id</code> dibaca lewat <code>useParams</code> di <code>src/pages/PeminjamanDetailPage.tsx</code> serta <code>src/pages/AulaDetailPage.tsx</code>, sedangkan <code>basename</code> memakai <code>import.meta.env.BASE_URL</code> agar aplikasi berjalan di <code>/tugas-aula/</code>. Rute tak ditemukan diarahkan ke <code>NotFoundPage.tsx</code>, dan error handling memakai <code>errorElement</code> ke <code>RouteErrorPage.tsx</code>.</p>
+      </details>
+
+      <details>
+        <summary>State Management</summary>
+        <p>Context API dipakai di <code>src/context/PengajuanContext.tsx</code> untuk pengajuan lokal dan <code>src/context/ThemeContext.tsx</code> untuk tema, dengan provider dipasang di <code>src/main.tsx</code>. <code>src/hooks/useLocalStorage.ts</code> menyimpan kunci <code>pengajuan-aula-fst-v1</code> dan <code>tema-aula-fst-v1</code>, sementara <code>src/components/Navbar.tsx</code> dan <code>src/pages/AjukanPage.tsx</code> memakai state lokal. Form terkontrol ada di <code>src/hooks/useForm.ts</code>, <code>src/pages/AjukanPage.tsx</code>, dan <code>src/utils/validators.ts</code>, sedangkan filter dari URL di <code>src/hooks/usePeminjamanFilterParams.ts</code>.</p>
+      </details>
+
+      <details>
+        <summary>Data Fetching &amp; API</summary>
+        <p>Semua akses API berada di <code>src/services/</code>: <code>api.ts</code> membungkus <code>fetch</code>, <code>peminjamanService.ts</code> memetakan <code>/posts</code>, <code>/users</code>, <code>/posts/:id</code>, dan <code>POST /posts</code> dari JSONPlaceholder, sedangkan <code>aulaService.ts</code> membaca katalog lokal <code>src/data/aula.ts</code>. Mapper <code>mapPostKePeminjaman</code>, <code>mapPeminjam</code>, dan <code>turunanDariId</code> mengubah data mentah menjadi format <code>Peminjaman</code>. <code>src/hooks/useFetch.ts</code> menyediakan <code>AbortController</code>, <code>loading</code>, <code>error</code>, dan <code>refetch</code> yang dipakai ulang oleh <code>usePeminjaman.ts</code> serta <code>useAulaList.ts</code>.</p>
+      </details>
+
+      <details>
+        <summary>Custom Hook</summary>
+        <p><code>src/hooks/</code> berisi antara lain <code>useFetch.ts</code> untuk fetch async dengan abort/refetch, <code>useLocalStorage.ts</code> untuk state persisten, <code>useForm.ts</code> untuk nilai/error/touched/reset form, dan <code>useDebounce.ts</code> untuk menunda pencarian. <code>usePeminjamanFilter.ts</code> menyaring, mengurutkan, dan memaginasi data, sedangkan <code>usePeminjamanFilterParams.ts</code> menulis filter ke URL. <code>useGabungPeminjaman.ts</code> menggabungkan data API dengan pengajuan lokal, <code>usePeminjamanByAula.ts</code> memfilter per aula, dan <code>useRingkasanHome.ts</code> menyusun statistik beranda.</p>
+      </details>
+
+      <details>
+        <summary>Struktur Folder</summary>
+        <p><code>src/components/</code> berisi komponen reusable seperti <code>Navbar.tsx</code>, <code>Button.tsx</code>, <code>Card.tsx</code>, <code>Badge.tsx</code>, <code>Pagination.tsx</code>, <code>Loading.tsx</code>, <code>ErrorMessage.tsx</code>, <code>EmptyState.tsx</code>, <code>FormField.tsx</code>, <code>SearchInput.tsx</code>, dan <code>SelectField.tsx</code>. <code>src/pages/</code> berisi halaman seperti <code>HomePage.tsx</code>, <code>PeminjamanListPage.tsx</code>, <code>PeminjamanDetailPage.tsx</code>, <code>AulaListPage.tsx</code>, <code>AulaDetailPage.tsx</code>, <code>AjukanPage.tsx</code>, <code>AboutPage.tsx</code>, <code>NotFoundPage.tsx</code>, dan <code>RouteErrorPage.tsx</code>. Pendukungnya terpisah di <code>src/context/</code>, <code>src/hooks/</code>, <code>src/services/</code>, <code>src/layouts/</code>, <code>src/data/</code>, <code>src/types/</code>, dan <code>src/utils/</code>.</p>
       </details>
     </section>
 
