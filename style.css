@@ -155,15 +155,15 @@ footer {
   font-size: 0.9rem;
 }
 
-/* ===== Section Tugas Pertemuan 6 ===== */
-#tugas-6 .t6-links {
+/* ===== Section Tugas Pertemuan 6 & 7 ===== */
+#tugas-6, #tugas-7 .t6-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   margin: 0 0 1rem 0;
 }
 
-#tugas-6 .t6-links a {
+#tugas-6, #tugas-7 .t6-links a {
   display: inline-block;
   padding: 0.45rem 0.9rem;
   border-radius: 6px;
@@ -173,32 +173,32 @@ footer {
   text-decoration: none;
 }
 
-#tugas-6 .t6-links a.utama {
+#tugas-6, #tugas-7 .t6-links a.utama {
   background-color: var(--primary);
   color: #fff;
 }
 
-#tugas-6 .t6-links a.utama:hover {
+#tugas-6, #tugas-7 .t6-links a.utama:hover {
   background-color: var(--primary-dark);
 }
 
-#tugas-6 .t6-links a.sekunder {
+#tugas-6, #tugas-7 .t6-links a.sekunder {
   background-color: #fff;
   color: var(--primary-dark);
 }
 
-#tugas-6 .t6-links a.sekunder:hover {
+#tugas-6, #tugas-7 .t6-links a.sekunder:hover {
   background-color: #f0f4f2;
 }
 
-#tugas-6 details {
+#tugas-6, #tugas-7 details {
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-bottom: 0.6rem;
   overflow: hidden;
 }
 
-#tugas-6 summary {
+#tugas-6, #tugas-7 summary {
   cursor: pointer;
   list-style: none;
   display: flex;
@@ -210,36 +210,36 @@ footer {
   background-color: #f0f4f2;
 }
 
-#tugas-6 summary::-webkit-details-marker {
+#tugas-6, #tugas-7 summary::-webkit-details-marker {
   display: none;
 }
 
-#tugas-6 summary::after {
+#tugas-6, #tugas-7 summary::after {
   content: "+";
   font-size: 1.3rem;
   line-height: 1;
   color: var(--primary);
 }
 
-#tugas-6 details[open] summary {
+#tugas-6, #tugas-7 details[open] summary {
   border-bottom: 1px solid var(--border);
 }
 
-#tugas-6 details[open] summary::after {
+#tugas-6, #tugas-7 details[open] summary::after {
   content: "\2212";
 }
 
-#tugas-6 summary:focus-visible {
+#tugas-6, #tugas-7 summary:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
-#tugas-6 details p {
+#tugas-6, #tugas-7 details p {
   margin: 0;
   padding: 0.8rem 0.9rem;
 }
 
-#tugas-6 code {
+#tugas-6, #tugas-7 code {
   background-color: #eef3f0;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;

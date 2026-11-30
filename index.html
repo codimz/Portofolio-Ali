@@ -27,6 +27,7 @@
     <a href="#matkul">Mata Kuliah</a>
     <a href="#kontak">Kontak</a>
     <a href="#tugas-6">Tugas 6</a>
+    <a href="#tugas-7">Tugas 7</a>
   </nav>
 
   <main>
@@ -143,6 +144,45 @@
       <details>
         <summary>Environment Variables</summary>
         <p>Konfigurasi disimpan di <code>.env</code> (tidak di-commit) dengan contoh di <code>.env.example</code>. Di Vite, hanya variabel berawalan <code>VITE_</code> yang masuk ke bundle dan bisa dibaca lewat <code>import.meta.env</code>, sehingga hanya boleh berisi data non-rahasia seperti nama dan versi aplikasi. Password atau API key rahasia tidak boleh ditaruh di frontend.</p>
+      </details>
+    </section>
+
+    <section id="tugas-7">
+      <h2>Tugas Pertemuan 7: React, Component, State &amp; Props</h2>
+
+      <p class="t6-links">
+        <a class="utama" href="tugas-react/">Buka aplikasi Agenda Seni &amp; Olahraga HIMATIF</a>
+        <a class="sekunder" href="https://github.com/codimz/tugas-react" target="_blank" rel="noopener noreferrer">Repository GitHub</a>
+      </p>
+
+      <details open>
+        <summary>React &amp; Component</summary>
+        <p>Aplikasi ini dibuat dengan functional component dan hooks, bukan class component. Setiap komponen diletakkan satu per file di folder <code>src/components/</code> dengan nama file sama dengan nama komponen, misalnya <code>App.tsx</code>, <code>Header.tsx</code>, dan <code>EventList.tsx</code>.</p>
+      </details>
+
+      <details>
+        <summary>Props</summary>
+        <p>Data dan callback dikirim dari komponen induk lewat props. <code>App</code> meneruskan daftar kegiatan ke <code>EventList</code>, serta identitas mahasiswa ke <code>Header</code>, <code>InfoPanel</code>, dan <code>About</code> agar komponen bisa dipakai ulang dengan data berbeda.</p>
+      </details>
+
+      <details>
+        <summary>State &amp; Event Handling</summary>
+        <p><code>useState</code> menyimpan daftar kegiatan, input pencarian, filter, mode edit, dan status panel. Event handler menambah atau mengedit kegiatan, menghapus dengan konfirmasi, mengubah status, serta mendaftar atau membatalkan peserta dengan pengecekan kuota.</p>
+      </details>
+
+      <details>
+        <summary>Effect &amp; LocalStorage</summary>
+        <p><code>useEffect</code> menyimpan data ke <code>localStorage</code> setiap kali daftar berubah. Kunci yang dipakai adalah <code>agenda-himatif-v1</code>, sehingga perubahan tetap tersimpan saat halaman dimuat ulang.</p>
+      </details>
+
+      <details>
+        <summary>Conditional &amp; List Rendering</summary>
+        <p>Daftar kegiatan dirender dengan <code>map</code> dan <code>key</code> unik. Panel info dan pesan daftar kosong muncul hanya saat kondisi tertentu terpenuhi, sehingga tampilan tetap relevan dengan data yang ada.</p>
+      </details>
+
+      <details>
+        <summary>Reusable Component &amp; Deploy</summary>
+        <p><code>CategoryBadge</code> dan <code>EmptyState</code> dipakai di lebih dari satu tempat. Hasil <code>npm run build</code> berupa folder <code>dist/</code> lalu disalin ke <code>tugas-react/</code> di repo portofolio. Karena <code>vite.config.ts</code> memakai <code>base: './'</code>, aset tetap berjalan di alamat <code>/tugas-react/</code>.</p>
       </details>
     </section>
 
